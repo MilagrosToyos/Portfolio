@@ -1,0 +1,100 @@
+/*
+ * Design tokens. Los componentes nunca usan colores hex: solo estas variables.
+ * Cambiar o sumar un tema = tocar solo este archivo.
+ */
+
+:root {
+  --font-display: 'M PLUS Rounded 1c', 'Nunito', system-ui, sans-serif;
+  --font-body: 'Nunito', system-ui, sans-serif;
+
+  --radius-lg: 28px;
+  --radius-md: 16px;
+  --radius-sm: 12px;
+  --radius-pill: 999px;
+
+  --container: 1180px;
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Modo claro — pastel kawaii */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #fbf6ff;
+  --dot: #e3d2ff;
+  --surface: #ffffff;
+  --ink: #2b1748;
+  --muted: #5e4a7a;
+  --line: #2b1748;
+  --shadow: #2b1748;
+  --c-shadow: #2b1748;
+
+  --primary: #7a3fd1;
+  --on-primary: #ffffff;
+  --accent-text: #7a3fd1;
+  --kicker: #c2306f;
+
+  --pink: #ffd9ec;
+  --lav: #ebddff;
+  --lilac: #dcd6ff;
+  --pink-text: #a3245c;
+  --lav-text: #5b2ba8;
+  --chip-line: #e3d2ff;
+
+  --bullet-a: #e9559b;
+  --bullet-b: #7a3fd1;
+  --sparkle-a: #e9559b;
+  --sparkle-b: #7a3fd1;
+  --band: #7a3fd1;
+  --contact: #7a3fd1;
+  --contact-kicker: #ffd9ec;
+  --cert: #4a3766;
+  --avatar-shadow: #c2306f;
+  --totop-bg: #ffd9ec;
+  --totop-fg: #2b1748;
+
+  --text-glow: none;
+  --card-glow: 0 0 0 transparent;
+}
+
+/* Modo oscuro — "Noche eléctrica": base grafito de VS Code Dark 2026 + violeta eléctrico */
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #121314;
+  --dot: #24212c;
+  --surface: #1b1a20;
+  --ink: #eeeaf6;
+  --muted: #a9a2bc;
+  --line: #4a3d6e;
+  --shadow: #8b5cf6;
+  --c-shadow: #1a1030;
+
+  --primary: #7c3aed;
+  --on-primary: #ffffff;
+  --accent-text: #b794ff;
+  --kicker: #ff7ac8;
+
+  --pink: #3a1c35;
+  --lav: #261d42;
+  --lilac: #2e2650;
+  --pink-text: #ff9bd3;
+  --lav-text: #c4a8ff;
+  --chip-line: #3a3150;
+
+  --bullet-a: #ff7ac8;
+  --bullet-b: #a78bfa;
+  --sparkle-a: #ff7ac8;
+  --sparkle-b: #b794ff;
+  --band: #7c3aed;
+  --contact: #6d28d9;
+  --contact-kicker: #ffd0ec;
+  --cert: #a9a2bc;
+  --avatar-shadow: #ff7ac8;
+  --totop-bg: #7c3aed;
+  --totop-fg: #ffffff;
+
+  --text-glow: 0 0 28px rgb(183 148 255 / 55%);
+  --card-glow: 0 0 32px rgb(139 92 246 / 35%);
+}
