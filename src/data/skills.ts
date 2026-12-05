@@ -1,0 +1,140 @@
+import type { Role, SkillGroup } from '@/types/content'
+
+/** Hard skills agrupadas, una lista por perfil (tal como figuran en cada CV). */
+export const skills: Record<Role, SkillGroup[]> = {
+  fullstack: [
+    {
+      name: 'Backend',
+      tone: 'lav',
+      items: [
+        'Python',
+        'Django',
+        'Django REST Framework',
+        'FastAPI',
+        'SQLAlchemy',
+        'APIs REST',
+        'WebSockets',
+      ],
+    },
+    {
+      name: 'Frontend',
+      tone: 'pink',
+      items: [
+        'Vue',
+        'Nuxt',
+        'React',
+        'Next.js',
+        'TypeScript',
+        'JavaScript (ES6+)',
+        'HTML5',
+        'CSS3',
+        'i18n',
+      ],
+    },
+    {
+      name: 'Bases de datos',
+      tone: 'surface',
+      items: [
+        'SQL (PostgreSQL / MySQL)',
+        'Data Warehouse',
+        'Stored Procedures',
+        'ETL',
+        'Apache NiFi',
+        'Business Intelligence',
+        'Análisis de Datos',
+      ],
+    },
+    { name: 'Contenedores y monitoreo', tone: 'pink', items: ['Docker', 'Grafana/Loki'] },
+    { name: 'Testing', tone: 'surface', items: ['pytest', 'Vitest', 'Storybook'] },
+    {
+      name: 'Herramientas e IA',
+      tone: 'lav',
+      items: [
+        'Git/GitLab',
+        'Linux',
+        'Bash scripting',
+        'DBeaver',
+        'Scrum',
+        'Jira',
+        'Claude Code',
+        'Gemini',
+        'ChatGPT',
+      ],
+    },
+    { name: 'Fundamentos', tone: 'surface', items: ['POO', 'Estructuras de Datos y Algoritmos'] },
+  ],
+  data: [
+    {
+      name: 'Datos y SQL',
+      tone: 'lav',
+      items: [
+        'SQL',
+        'PostgreSQL',
+        'MySQL',
+        'Stored Procedures',
+        'Vistas',
+        'Data Warehouse',
+        'Arquitectura Medallion',
+      ],
+    },
+    {
+      name: 'ETL e integración',
+      tone: 'pink',
+      items: ['Python', 'Apache NiFi', 'APIs REST', 'Webhooks'],
+    },
+    {
+      name: 'BI y análisis',
+      tone: 'surface',
+      items: [
+        'Business Intelligence',
+        'Modelado de Datos',
+        'Análisis de Datos',
+        'Reportes Analíticos',
+      ],
+    },
+    {
+      name: 'Backend',
+      tone: 'pink',
+      items: ['Django', 'Django REST Framework', 'FastAPI', 'SQLAlchemy'],
+    },
+    { name: 'Frontend', tone: 'surface', items: ['Vue', 'React', 'TypeScript', 'JavaScript'] },
+    {
+      name: 'Herramientas e IA',
+      tone: 'lav',
+      items: [
+        'Git/GitLab',
+        'Docker',
+        'Linux',
+        'Bash scripting',
+        'DBeaver',
+        'Grafana/Loki',
+        'pytest',
+        'Scrum',
+        'Jira',
+        'Claude Code',
+        'Gemini',
+        'ChatGPT',
+      ],
+    },
+    { name: 'Fundamentos', tone: 'surface', items: ['POO', 'Estructuras de Datos y Algoritmos'] },
+  ],
+}
+
+/** Tecnologías de la cinta violeta en movimiento. */
+export const marquee: string[] = [
+  'Python',
+  'Django',
+  'DRF',
+  'FastAPI',
+  'Vue',
+  'Nuxt',
+  'React',
+  'Next.js',
+  'TypeScript',
+  'PostgreSQL',
+  'Apache NiFi',
+  'Docker',
+  'Storybook',
+  'pytest',
+  'Vitest',
+]
