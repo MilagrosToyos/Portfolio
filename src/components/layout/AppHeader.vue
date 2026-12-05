@@ -1,0 +1,174 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+import BaseIcon from '@/components/ui/BaseIcon.vue'
+import CatMascot from '@/components/ui/CatMascot.vue'
+import ThemeToggle from '@/components/ui/ThemeToggle.vue'
+import { profile } from '@/data/profile'
+
+const links = [
+  { href: '#sobre-mi', label: 'Sobre mí' },
+  { href: '#experiencia', label: 'Experiencia' },
+  { href: '#destacados', label: 'Destacados' },
+  { href: '#skills', label: 'Skills' },
+]
+
+const menuOpen = ref(false)
+const toggleMenu = () => (menuOpen.value = !menuOpen.value)
+const closeMenu = () => (menuOpen.value = false)
+</script>
+
+<template>
+  <header id="top" class="header container" tabindex="-1" @keydown.esc="closeMenu">
+    <a href="#top" class="header__logo">
+      <CatMascot class="header__cat" variant="mini" />
+      <span>{{ profile.nickname }} {{ profile.lastName }}</span>
+    </a>
+
+    <nav
+      id="menu-principal"
+      class="header__nav"
+      :class="{ 'is-open': menuOpen }"
+      aria-label="Principal"
+    >
+      <a
+        v-for="link in links"
+        :key="link.href"
+        :href="link.href"
+        class="header__link"
+        @click="closeMenu"
+      >
+        {{ link.label }}
+      </a>
+      <a href="#contacto" class="btn btn--primary btn--sm header__cta" @click="closeMenu"
+        >Contacto</a
+      >
+    </nav>
+
+    <div class="header__controls">
+      <ThemeToggle />
+      <button
+        type="button"
+        class="icon-btn header__burger"
+        :aria-expanded="menuOpen"
+        aria-controls="menu-principal"
+        :aria-label="menuOpen ? 'Cerrar menú' : 'Abrir menú'"
+        @click="toggleMenu"
+      >
+        <BaseIcon :name="menuOpen ? 'close' : 'menu'" :size="24" :stroke-width="2.5" />
+      </button>
+    </div>
+  </header>
+</template>
+
+<style scoped>
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding-block: 16px;
+}
+
+.header:focus {
+  outline: none;
+}
+
+.header__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 22px;
+}
+
+.header__logo:hover {
+  color: var(--ink);
+}
+
+.header__cat {
+  width: 44px;
+  transition: transform 0.3s var(--ease-bounce);
+}
+
+.header__logo:hover .header__cat {
+  transform: rotate(-10deg) scale(1.08);
+}
+
+.header__nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  font-size: 15px;
+}
+
+.header__link {
+  padding: 10px 12px;
+  border-radius: var(--radius-pill);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.header__link:hover {
+  background: var(--lav);
+  color: var(--ink);
+}
+
+.header__cta {
+  margin-left: 6px;
+}
+
+.header__controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header__burger {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .header__burger {
+    display: inline-flex;
+  }
+
+  .header__controls {
+    margin-left: auto;
+  }
+
+  .header__nav {
+    display: none;
+    order: 3;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    margin-left: 0;
+    padding: 10px;
+    background: var(--surface);
+    border: 2px solid var(--line);
+    border-radius: 20px;
+    box-shadow: 4px 4px 0 var(--shadow);
+  }
+
+  .header__nav.is-open {
+    display: flex;
+  }
+
+  .header__link {
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+  }
+
+  .header__cta {
+    justify-content: center;
+    margin-left: 0;
+  }
+}
+</style>
