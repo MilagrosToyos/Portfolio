@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import GuineaPigs from './GuineaPigs.vue'
 import SparkleIcon from './SparkleIcon.vue'
-import { profile } from '@/data/profile'
+import { useContent } from '@/composables/useContent'
 import avatarUrl from '@/assets/images/mili-avatar.jpg'
 
 /**
@@ -13,6 +13,7 @@ import avatarUrl from '@/assets/images/mili-avatar.jpg'
 withDefaults(defineProps<{ variant?: 'card' | 'plain' }>(), { variant: 'card' })
 
 const revealed = ref(false)
+const { profile, ui } = useContent()
 </script>
 
 <template>
@@ -21,7 +22,7 @@ const revealed = ref(false)
     class="mascot"
     :class="[`mascot--${variant}`, { 'is-on': revealed }]"
     :aria-pressed="revealed"
-    aria-label="Ver mi personaje"
+    :aria-label="ui.mascot.reveal"
     @click="revealed = !revealed"
   >
     <span class="mascot__pets">
@@ -37,7 +38,7 @@ const revealed = ref(false)
       <SparkleIcon class="mascot__burst mascot__burst--2" :size="22" tone="b" />
       <SparkleIcon class="mascot__burst mascot__burst--3" :size="18" tone="white" />
 
-      <span class="mascot__hello">¡Hola! Soy {{ profile.nickname }}</span>
+      <span class="mascot__hello">{{ ui.mascot.greeting }} {{ profile.nickname }}</span>
 
       <span class="mascot__chip mascot__chip--1">Python</span>
       <span class="mascot__chip mascot__chip--2">Vue · React</span>

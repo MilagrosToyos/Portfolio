@@ -1,16 +1,19 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import BaseIcon from '@/components/ui/BaseIcon.vue'
 import GuineaPigs from '@/components/ui/GuineaPigs.vue'
+import LangSwitch from '@/components/ui/LangSwitch.vue'
 import ThemeToggle from '@/components/ui/ThemeToggle.vue'
-import { profile } from '@/data/profile'
+import { useContent } from '@/composables/useContent'
 
-const links = [
-  { href: '#sobre-mi', label: 'Sobre mí' },
-  { href: '#experiencia', label: 'Experiencia' },
-  { href: '#destacados', label: 'Destacados' },
-  { href: '#skills', label: 'Skills' },
-]
+const { profile, ui } = useContent()
+
+const links = computed(() => [
+  { href: '#sobre-mi', label: ui.value.nav.about },
+  { href: '#experiencia', label: ui.value.nav.experience },
+  { href: '#destacados', label: ui.value.nav.projects },
+  { href: '#skills', label: ui.value.nav.skills },
+])
 
 const menuOpen = ref(false)
 const toggleMenu = () => (menuOpen.value = !menuOpen.value)
@@ -28,7 +31,7 @@ const closeMenu = () => (menuOpen.value = false)
       id="menu-principal"
       class="header__nav"
       :class="{ 'is-open': menuOpen }"
-      aria-label="Principal"
+      :aria-label="ui.nav.label"
     >
       <a
         v-for="link in links"
@@ -39,19 +42,22 @@ const closeMenu = () => (menuOpen.value = false)
       >
         {{ link.label }}
       </a>
-      <a href="#contacto" class="btn btn--primary btn--sm header__cta" @click="closeMenu"
-        >Contacto</a
-      >
+      <a href="#contacto" class="btn btn--primary btn--sm header__cta" @click="closeMenu">
+        {{ ui.nav.contact }}
+      </a>
+      <!-- En celulares chicos el selector de idioma va adentro del menú, porque arriba no entra -->
+      <LangSwitch class="header__lang header__lang--menu" />
     </nav>
 
     <div class="header__controls">
+      <LangSwitch class="header__lang header__lang--bar" />
       <ThemeToggle />
       <button
         type="button"
         class="icon-btn header__burger"
         :aria-expanded="menuOpen"
         aria-controls="menu-principal"
-        :aria-label="menuOpen ? 'Cerrar menú' : 'Abrir menú'"
+        :aria-label="menuOpen ? ui.nav.close : ui.nav.open"
         @click="toggleMenu"
       >
         <BaseIcon :name="menuOpen ? 'close' : 'menu'" :size="24" :stroke-width="2.5" />
@@ -141,7 +147,12 @@ const closeMenu = () => (menuOpen.value = false)
   display: none;
 }
 
-@media (max-width: 760px) {
+.header .header__lang--menu {
+  display: none;
+}
+
+/* Con el selector de idioma, los links ya no entran en una fila por debajo de ~900px */
+@media (max-width: 900px) {
   .header__burger {
     display: inline-flex;
   }
@@ -176,6 +187,25 @@ const closeMenu = () => (menuOpen.value = false)
   .header__cta {
     justify-content: center;
     margin-left: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .header .header__lang--bar {
+    display: none;
+  }
+
+  .header .header__lang--menu {
+    display: inline-flex;
+    align-self: center;
+    margin-top: 6px;
+  }
+}
+
+/* Celulares muy angostos (320px): logo un poco más chico para que todo entre en una fila */
+@media (max-width: 340px) {
+  .header__pets {
+    width: 50px;
   }
 }
 </style>

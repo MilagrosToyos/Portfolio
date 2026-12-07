@@ -10,8 +10,11 @@ import HeroSection from '@/components/sections/HeroSection.vue'
 import ProjectsSection from '@/components/sections/ProjectsSection.vue'
 import SkillsSection from '@/components/sections/SkillsSection.vue'
 import TechMarquee from '@/components/ui/TechMarquee.vue'
+import { useContent } from '@/composables/useContent'
 import { useScrolledPast } from '@/composables/useScrolledPast'
-import { marquee } from '@/data/skills'
+import { marquee } from '@/data/shared'
+
+const { ui } = useContent()
 
 // El botón "volver arriba" aparece cuando el hero ya quedó atrás.
 const hero = useTemplateRef<InstanceType<typeof HeroSection>>('hero')
@@ -21,7 +24,7 @@ const showBackToTop = useScrolledPast(heroEl)
 
 <template>
   <div class="app">
-    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <a class="skip-link" href="#contenido">{{ ui.skipLink }}</a>
     <AppHeader />
     <main id="contenido" tabindex="-1">
       <HeroSection ref="hero" />
@@ -39,7 +42,6 @@ const showBackToTop = useScrolledPast(heroEl)
 
 <style scoped>
 .app {
-  /* la cinta inclinada y los stickers sobresalen: que no generen scroll horizontal */
   overflow-x: clip;
 }
 

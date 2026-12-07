@@ -1,13 +1,15 @@
 <script setup lang="ts">
-import { profile } from '@/data/profile'
+import { useContent } from '@/composables/useContent'
+
+const { profile, ui } = useContent()
 
 const year = new Date().getFullYear()
 </script>
 
 <template>
   <footer class="footer container">
-    <p>Hecho con ♡ por {{ profile.firstName }} {{ profile.lastName }}</p>
-    <p>Mimi productions © {{ year }}</p>
+    <p>{{ ui.footer.madeWith }} {{ profile.firstName }} {{ profile.lastName }}</p>
+    <p>Mimit productions © {{ year }}</p>
   </footer>
 </template>
 

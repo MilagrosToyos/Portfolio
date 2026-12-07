@@ -119,22 +119,3 @@ export const skills: Record<Role, SkillGroup[]> = {
     { name: 'Fundamentos', tone: 'surface', items: ['POO', 'Estructuras de Datos y Algoritmos'] },
   ],
 }
-
-/** Tecnologías de la cinta violeta en movimiento. */
-export const marquee: string[] = [
-  'Python',
-  'Django',
-  'DRF',
-  'FastAPI',
-  'Vue',
-  'Nuxt',
-  'React',
-  'Next.js',
-  'TypeScript',
-  'PostgreSQL',
-  'Apache NiFi',
-  'Docker',
-  'Storybook',
-  'pytest',
-  'Vitest',
-]

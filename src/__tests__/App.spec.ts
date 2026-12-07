@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'
 import App from '../App.vue'
+import { resetLocaleState } from '@/composables/useLocale'
 import { resetRoleState } from '@/composables/useRole'
 import { resetThemeState } from '@/composables/useTheme'
 
@@ -10,6 +11,7 @@ describe('App', () => {
     window.history.replaceState(null, '', '/')
     resetRoleState()
     resetThemeState()
+    resetLocaleState()
   })
 
   it('muestra todas las secciones con el contenido del CV', () => {
@@ -44,5 +46,21 @@ describe('App', () => {
 
     expect(document.documentElement.dataset.theme).toBe('dark')
     expect(wrapper.find('button[aria-label="Activar modo claro"]').exists()).toBe(true)
+  })
+
+  it('el selector de idioma pasa todo el sitio a inglés y lo recuerda', async () => {
+    const wrapper = mount(App)
+    expect(wrapper.get('#sobre-mi-title').text()).toBe('Sobre mí')
+
+    await wrapper.get('button[lang="en"]').trigger('click')
+
+    expect(wrapper.get('#sobre-mi-title').text()).toBe('About me')
+    expect(wrapper.get('#contacto-title').text()).toBe('Let’s talk!')
+    expect(wrapper.get('#sobre-mi').text()).toContain('Fullstack Developer with experience')
+    expect(wrapper.get('#experiencia').text()).toContain('March 2026 – Present')
+    expect(wrapper.find('button[aria-label="Switch to dark mode"]').exists()).toBe(true)
+    expect(document.documentElement.lang).toBe('en')
+    expect(window.location.search).toBe('?lang=en')
+    expect(localStorage.getItem('mili-lang')).toBe('en')
   })
 })

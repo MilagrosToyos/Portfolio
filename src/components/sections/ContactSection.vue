@@ -1,15 +1,19 @@
 <script setup lang="ts">
 import BaseIcon from '@/components/ui/BaseIcon.vue'
 import MascotReveal from '@/components/ui/MascotReveal.vue'
-import { profile } from '@/data/profile'
+import { useContent } from '@/composables/useContent'
+
+const { profile, ui } = useContent()
 </script>
 
 <template>
   <section id="contacto" class="section container" aria-labelledby="contacto-title">
     <div class="contact">
       <div class="contact__text">
-        <p class="contact__kicker">05 <span aria-hidden="true">✦</span> Contacto</p>
-        <h2 id="contacto-title" class="contact__title">¡Hablemos!</h2>
+        <p class="contact__kicker">
+          05 <span aria-hidden="true">✦</span> {{ ui.sections.contact.kicker }}
+        </p>
+        <h2 id="contacto-title" class="contact__title">{{ ui.sections.contact.title }}</h2>
         <p class="contact__blurb">{{ profile.contactBlurb }}</p>
 
         <div class="contact__buttons">
@@ -31,13 +35,13 @@ import { profile } from '@/data/profile'
           <li>
             <a :href="profile.roles.fullstack.cv" download>
               <BaseIcon name="download" :size="18" :stroke-width="2.4" />
-              CV Fullstack (PDF)
+              {{ ui.contact.cvFullstack }}
             </a>
           </li>
           <li>
             <a :href="profile.roles.data.cv" download>
               <BaseIcon name="download" :size="18" :stroke-width="2.4" />
-              CV Data &amp; Analytics (PDF)
+              {{ ui.contact.cvData }}
             </a>
           </li>
         </ul>

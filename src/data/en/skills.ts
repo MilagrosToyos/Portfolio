@@ -1,0 +1,116 @@
+import type { Role, SkillGroup } from '@/types/content'
+
+/** Hard skills grouped by profile (same lists as each CV). */
+export const skills: Record<Role, SkillGroup[]> = {
+  fullstack: [
+    {
+      name: 'Backend',
+      tone: 'lav',
+      items: [
+        'Python',
+        'Django',
+        'Django REST Framework',
+        'FastAPI',
+        'SQLAlchemy',
+        'REST APIs',
+        'WebSockets',
+      ],
+    },
+    {
+      name: 'Frontend',
+      tone: 'pink',
+      items: [
+        'Vue',
+        'Nuxt',
+        'React',
+        'Next.js',
+        'TypeScript',
+        'JavaScript (ES6+)',
+        'HTML5',
+        'CSS3',
+        'i18n',
+      ],
+    },
+    {
+      name: 'Databases',
+      tone: 'surface',
+      items: [
+        'SQL (PostgreSQL / MySQL)',
+        'Data Warehouse',
+        'Stored Procedures',
+        'ETL',
+        'Apache NiFi',
+        'Business Intelligence',
+        'Data Analysis',
+      ],
+    },
+    { name: 'Containers & monitoring', tone: 'pink', items: ['Docker', 'Grafana/Loki'] },
+    { name: 'Testing', tone: 'surface', items: ['pytest', 'Vitest', 'Storybook'] },
+    {
+      name: 'Tools & AI',
+      tone: 'lav',
+      items: [
+        'Git/GitLab',
+        'Linux',
+        'Bash scripting',
+        'DBeaver',
+        'Scrum',
+        'Jira',
+        'Claude Code',
+        'Gemini',
+        'ChatGPT',
+      ],
+    },
+    { name: 'Fundamentals', tone: 'surface', items: ['OOP', 'Data Structures & Algorithms'] },
+  ],
+  data: [
+    {
+      name: 'Data & SQL',
+      tone: 'lav',
+      items: [
+        'SQL',
+        'PostgreSQL',
+        'MySQL',
+        'Stored Procedures',
+        'Views',
+        'Data Warehouse',
+        'Medallion Architecture',
+      ],
+    },
+    {
+      name: 'ETL & integration',
+      tone: 'pink',
+      items: ['Python', 'Apache NiFi', 'REST APIs', 'Webhooks'],
+    },
+    {
+      name: 'BI & analysis',
+      tone: 'surface',
+      items: ['Business Intelligence', 'Data Modeling', 'Data Analysis', 'Analytical Reporting'],
+    },
+    {
+      name: 'Backend',
+      tone: 'pink',
+      items: ['Django', 'Django REST Framework', 'FastAPI', 'SQLAlchemy'],
+    },
+    { name: 'Frontend', tone: 'surface', items: ['Vue', 'React', 'TypeScript', 'JavaScript'] },
+    {
+      name: 'Tools & AI',
+      tone: 'lav',
+      items: [
+        'Git/GitLab',
+        'Docker',
+        'Linux',
+        'Bash scripting',
+        'DBeaver',
+        'Grafana/Loki',
+        'pytest',
+        'Scrum',
+        'Jira',
+        'Claude Code',
+        'Gemini',
+        'ChatGPT',
+      ],
+    },
+    { name: 'Fundamentals', tone: 'surface', items: ['OOP', 'Data Structures & Algorithms'] },
+  ],
+}

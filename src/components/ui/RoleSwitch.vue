@@ -1,6 +1,6 @@
 <script setup lang="ts">
+import { useContent } from '@/composables/useContent'
 import { useRole } from '@/composables/useRole'
-import { profile } from '@/data/profile'
 
 withDefaults(
   defineProps<{
@@ -12,6 +12,7 @@ withDefaults(
 )
 
 const { role, roles, setRole } = useRole()
+const { profile } = useContent()
 </script>
 
 <template>

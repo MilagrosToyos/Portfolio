@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import BaseIcon from './BaseIcon.vue'
+import { useContent } from '@/composables/useContent'
 import { useTheme } from '@/composables/useTheme'
 
 const { isDark, toggleTheme } = useTheme()
-const label = computed(() => (isDark.value ? 'Activar modo claro' : 'Activar modo oscuro'))
+const { ui } = useContent()
+const label = computed(() => (isDark.value ? ui.value.theme.toLight : ui.value.theme.toDark))
 </script>
 
 <template>

@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import BaseIcon from '@/components/ui/BaseIcon.vue'
+import { useContent } from '@/composables/useContent'
 
 defineProps<{ visible: boolean }>()
+
+const { ui } = useContent()
 
 function scrollToTop() {
   const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
@@ -17,7 +20,7 @@ function scrollToTop() {
       v-if="visible"
       type="button"
       class="to-top"
-      aria-label="Volver arriba"
+      :aria-label="ui.backToTop"
       @click="scrollToTop"
     >
       <BaseIcon name="arrowUp" :size="26" :stroke-width="2.6" />

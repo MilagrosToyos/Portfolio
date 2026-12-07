@@ -2,15 +2,21 @@
 import SectionHeading from '@/components/ui/SectionHeading.vue'
 import StickerCard from '@/components/ui/StickerCard.vue'
 import TagChip from '@/components/ui/TagChip.vue'
+import { useContent } from '@/composables/useContent'
 import { useRole } from '@/composables/useRole'
-import { profile } from '@/data/profile'
 
 const { role } = useRole()
+const { profile, ui } = useContent()
 </script>
 
 <template>
   <section id="sobre-mi" class="section container" aria-labelledby="sobre-mi-title">
-    <SectionHeading index="01" kicker="Quién soy" title="Sobre mí" heading-id="sobre-mi-title" />
+    <SectionHeading
+      index="01"
+      :kicker="ui.sections.about.kicker"
+      :title="ui.sections.about.title"
+      heading-id="sobre-mi-title"
+    />
 
     <div class="about">
       <StickerCard class="about__main">
@@ -19,7 +25,7 @@ const { role } = useRole()
         </Transition>
 
         <div class="about__soft">
-          <h3 class="about__soft-title">Soft skills</h3>
+          <h3 class="about__soft-title">{{ ui.about.softSkills }}</h3>
           <ul class="chip-list">
             <li v-for="(skill, i) in profile.softSkills" :key="skill">
               <TagChip shape="pill" :tone="i % 2 === 0 ? 'pink' : 'lav'">{{ skill }}</TagChip>
@@ -30,14 +36,14 @@ const { role } = useRole()
 
       <div class="about__side">
         <StickerCard tone="pink" pad="md" class="about__card">
-          <h3 class="about__label about__label--pink">Educación</h3>
+          <h3 class="about__label about__label--pink">{{ ui.about.education }}</h3>
           <p class="about__degree">{{ profile.education.degree }}</p>
           <p>{{ profile.education.institution }}</p>
           <p class="about__badge">{{ profile.education.period }}</p>
         </StickerCard>
 
         <StickerCard tone="lav" pad="md" class="about__card">
-          <h3 class="about__label about__label--lav">Idiomas</h3>
+          <h3 class="about__label about__label--lav">{{ ui.about.languages }}</h3>
           <dl class="about__langs">
             <div v-for="lang in profile.languages" :key="lang.name" class="about__lang">
               <dt>{{ lang.name }}</dt>

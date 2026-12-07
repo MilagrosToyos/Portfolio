@@ -2,16 +2,17 @@
 import BaseIcon from '@/components/ui/BaseIcon.vue'
 import SectionHeading from '@/components/ui/SectionHeading.vue'
 import StickerCard from '@/components/ui/StickerCard.vue'
-import { profile } from '@/data/profile'
-import { projects } from '@/data/projects'
+import { useContent } from '@/composables/useContent'
+
+const { profile, projects, ui } = useContent()
 </script>
 
 <template>
   <section id="destacados" class="section container" aria-labelledby="destacados-title">
     <SectionHeading
       index="03"
-      kicker="Proyectos"
-      title="Lo que construí"
+      :kicker="ui.sections.projects.kicker"
+      :title="ui.sections.projects.title"
       heading-id="destacados-title"
     />
 
@@ -39,7 +40,7 @@ import { projects } from '@/data/projects'
       rel="noopener"
     >
       <BaseIcon name="code" :size="20" :stroke-width="2.5" class="projects__more-icon" />
-      Más proyectos en GitHub
+      {{ ui.projects.more }}
     </a>
   </section>
 </template>

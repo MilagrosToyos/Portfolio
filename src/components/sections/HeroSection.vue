@@ -3,11 +3,12 @@ import { computed } from 'vue'
 import BaseIcon from '@/components/ui/BaseIcon.vue'
 import MascotReveal from '@/components/ui/MascotReveal.vue'
 import RoleSwitch from '@/components/ui/RoleSwitch.vue'
+import { useContent } from '@/composables/useContent'
 import { useRole } from '@/composables/useRole'
-import { profile } from '@/data/profile'
 
 const { role } = useRole()
-const current = computed(() => profile.roles[role.value])
+const { profile, ui } = useContent()
+const current = computed(() => profile.value.roles[role.value])
 </script>
 
 <template>
@@ -17,7 +18,7 @@ const current = computed(() => profile.roles[role.value])
         {{ profile.firstName }} <span class="hero__accent">{{ profile.lastName }}</span>
       </h1>
 
-      <RoleSwitch size="lg" label="Elige un perfil" />
+      <RoleSwitch size="lg" :label="ui.hero.chooseProfile" />
 
       <Transition name="fade" mode="out-in">
         <p :key="role" class="hero__tagline">{{ current.tagline }}</p>
@@ -35,12 +36,12 @@ const current = computed(() => profile.roles[role.value])
 
       <div class="hero__ctas">
         <a href="#experiencia" class="btn btn--primary">
-          Ver experiencia
+          {{ ui.hero.seeExperience }}
           <BaseIcon name="arrowRight" :size="18" :stroke-width="2.5" />
         </a>
         <a :href="current.cv" class="btn btn--surface" download>
           <BaseIcon name="download" :size="18" :stroke-width="2.5" />
-          Descargar CV
+          {{ ui.hero.downloadCv }}
         </a>
       </div>
     </div>
@@ -48,8 +49,8 @@ const current = computed(() => profile.roles[role.value])
     <div class="hero__visual">
       <MascotReveal variant="card" />
       <p class="hero__hint">
-        <span class="hint-hover">✦ Pasa el cursor sobre las cobayas ✦</span>
-        <span class="hint-touch">✦ Toca las cobayas ✦</span>
+        <span class="hint-hover">✦ {{ ui.hero.hintHover }} ✦</span>
+        <span class="hint-touch">✦ {{ ui.hero.hintTouch }} ✦</span>
       </p>
     </div>
   </section>

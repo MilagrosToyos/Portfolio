@@ -3,15 +3,17 @@ import RichText from '@/components/ui/RichText.vue'
 import SectionHeading from '@/components/ui/SectionHeading.vue'
 import StickerCard from '@/components/ui/StickerCard.vue'
 import TagChip from '@/components/ui/TagChip.vue'
-import { experience } from '@/data/experience'
+import { useContent } from '@/composables/useContent'
+
+const { experience, ui } = useContent()
 </script>
 
 <template>
   <section id="experiencia" class="section container" aria-labelledby="experiencia-title">
     <SectionHeading
       index="02"
-      kicker="Trayectoria"
-      title="Experiencia"
+      :kicker="ui.sections.experience.kicker"
+      :title="ui.sections.experience.title"
       heading-id="experiencia-title"
     />
 
@@ -19,7 +21,9 @@ import { experience } from '@/data/experience'
       <li v-for="job in experience" :key="job.id">
         <StickerCard as="article" class="job">
           <div class="job__meta">
-            <p v-if="job.current" class="job__now"><span class="job__dot" />Actual</p>
+            <p v-if="job.current" class="job__now">
+              <span class="job__dot" />{{ ui.experience.current }}
+            </p>
             <p class="job__period">{{ job.period }}</p>
             <h3 class="job__company">{{ job.company }}</h3>
             <p class="job__desc">{{ job.description }}</p>
@@ -37,7 +41,7 @@ import { experience } from '@/data/experience'
                 <RichText :text="bullet" />
               </li>
             </ul>
-            <ul class="chip-list" aria-label="Tecnologías">
+            <ul class="chip-list" :aria-label="ui.experience.technologies">
               <li v-for="tag in job.tags" :key="tag.label">
                 <TagChip :tone="tag.tone">{{ tag.label }}</TagChip>
               </li>

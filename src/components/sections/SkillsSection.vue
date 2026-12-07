@@ -3,16 +3,22 @@ import RoleSwitch from '@/components/ui/RoleSwitch.vue'
 import SectionHeading from '@/components/ui/SectionHeading.vue'
 import StickerCard from '@/components/ui/StickerCard.vue'
 import TagChip from '@/components/ui/TagChip.vue'
+import { useContent } from '@/composables/useContent'
 import { useRole } from '@/composables/useRole'
-import { skills } from '@/data/skills'
 
 const { role } = useRole()
+const { skills, ui } = useContent()
 </script>
 
 <template>
   <section id="skills" class="section container" aria-labelledby="skills-title">
-    <SectionHeading index="04" kicker="Herramientas" title="Hard skills" heading-id="skills-title">
-      <RoleSwitch size="sm" label="Perfil de skills" />
+    <SectionHeading
+      index="04"
+      :kicker="ui.sections.skills.kicker"
+      :title="ui.sections.skills.title"
+      heading-id="skills-title"
+    >
+      <RoleSwitch size="sm" :label="ui.skills.profileLabel" />
     </SectionHeading>
 
     <Transition name="fade" mode="out-in">
