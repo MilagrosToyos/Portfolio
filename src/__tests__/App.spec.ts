@@ -16,7 +16,7 @@ describe('App', () => {
     const wrapper = mount(App)
     const text = wrapper.text()
 
-    expect(wrapper.get('h1').text()).toBe('Milagros Toyos')
+    expect(wrapper.get('h1').text()).toBe('Milagros Ailen Toyos')
     for (const id of ['sobre-mi', 'experiencia', 'destacados', 'skills', 'contacto']) {
       expect(wrapper.find(`#${id}`).exists()).toBe(true)
     }

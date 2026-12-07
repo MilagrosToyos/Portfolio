@@ -18,7 +18,7 @@ const closeMenu = () => (menuOpen.value = false)
 </script>
 
 <template>
-  <header id="top" class="header container" tabindex="-1" @keydown.esc="closeMenu">
+  <header id="top" class="header" tabindex="-1" @keydown.esc="closeMenu">
     <a href="#top" class="header__logo">
       <GuineaPigs class="header__pets" variant="mini" />
       <span><span class="header__path">./</span>{{ profile.nickname }}</span>
@@ -61,12 +61,14 @@ const closeMenu = () => (menuOpen.value = false)
 </template>
 
 <style scoped>
+/* El menú va de borde a borde (con margen) y el contenido de abajo queda centrado, para que se lea cómodo. */
 .header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
   padding-block: 16px;
+  padding-inline: var(--gutter-wide);
 }
 
 .header:focus {

@@ -3,10 +3,10 @@ import type { Profile } from '@/types/content'
 const base = import.meta.env.BASE_URL
 
 export const profile: Profile = {
-  firstName: 'Milagros',
+  firstName: 'Milagros Ailen',
   lastName: 'Toyos',
   nickname: 'Mimit',
-  location: 'Córdoba, Argentina',
+  location: 'Villa del Dique, Córdoba, Argentina',
   availability: 'Full-Time / Part-Time',
   educationShort: 'Cs. de la Computación · FaMAF',
   email: 'miliitoyos@gmail.com',
