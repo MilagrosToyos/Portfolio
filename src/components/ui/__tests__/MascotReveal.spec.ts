@@ -25,9 +25,15 @@ describe('MascotReveal', () => {
     expect(button.attributes('aria-pressed')).toBe('false')
   })
 
-  it('la variante plain no muestra stickers', () => {
+  it('en la tarjeta del inicio, mi personaje saluda con un globito', () => {
+    const wrapper = mount(MascotReveal)
+    expect(wrapper.get('.mascot__hello').text()).toBe('¡Hola! Soy Mimit')
+  })
+
+  it('la variante plain no muestra stickers ni globito', () => {
     const wrapper = mount(MascotReveal, { props: { variant: 'plain' } })
     expect(wrapper.find('.mascot__chip').exists()).toBe(false)
+    expect(wrapper.find('.mascot__hello').exists()).toBe(false)
     expect(wrapper.find('.mascot__me img').exists()).toBe(true)
   })
 })

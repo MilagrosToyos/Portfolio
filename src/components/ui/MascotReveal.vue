@@ -2,10 +2,12 @@
 import { ref } from 'vue'
 import GuineaPigs from './GuineaPigs.vue'
 import SparkleIcon from './SparkleIcon.vue'
+import { profile } from '@/data/profile'
 import avatarUrl from '@/assets/images/mili-avatar.jpg'
 
 /**
  * Las cobayas que se transforman en mi personaje.
+ * En la tarjeta del inicio, al aparecer mi personaje aparece también el globito "¡Hola! Soy …".
  * Con mouse: al pasar el cursor. En pantallas táctiles (o con teclado): al tocar/activar.
  */
 withDefaults(defineProps<{ variant?: 'card' | 'plain' }>(), { variant: 'card' })
@@ -34,6 +36,8 @@ const revealed = ref(false)
       <SparkleIcon class="mascot__burst mascot__burst--1" :size="34" tone="a" />
       <SparkleIcon class="mascot__burst mascot__burst--2" :size="22" tone="b" />
       <SparkleIcon class="mascot__burst mascot__burst--3" :size="18" tone="white" />
+
+      <span class="mascot__hello">¡Hola! Soy {{ profile.nickname }}</span>
 
       <span class="mascot__chip mascot__chip--1">Python</span>
       <span class="mascot__chip mascot__chip--2">Vue · React</span>
@@ -67,7 +71,7 @@ const revealed = ref(false)
 }
 
 .mascot--card {
-  width: min(100%, 420px);
+  width: min(100%, 460px);
   aspect-ratio: 1 / 1;
   background-color: var(--lav);
   background-image: radial-gradient(var(--dot) 1.3px, transparent 1.3px);
@@ -164,6 +168,45 @@ const revealed = ref(false)
   left: 0;
 }
 
+/* --- globito de diálogo: solo se ve cuando aparece mi personaje --- */
+/* arriba a la derecha, saliendo de la tarjeta: espejo del sticker "Vue · React" */
+.mascot__hello {
+  position: absolute;
+  top: -20px;
+  right: -14px;
+  z-index: 1;
+  padding: 8px 16px;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 3px 3px 0 var(--shadow);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(15px, 4vw, 17px);
+  white-space: nowrap;
+  opacity: 0;
+  transform: rotate(5deg) scale(0.4);
+  transform-origin: 20% 100%;
+  transition:
+    transform 0.5s var(--ease-bounce) 0.15s,
+    opacity 0.25s ease 0.15s;
+  pointer-events: none;
+}
+
+/* colita del globito, apuntando hacia mi personaje */
+.mascot__hello::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 24px;
+  width: 12px;
+  height: 12px;
+  background: var(--surface);
+  border-right: 2px solid var(--line);
+  border-bottom: 2px solid var(--line);
+  transform: rotate(45deg);
+}
+
 /* --- stickers --- */
 .mascot__chip {
   position: absolute;
@@ -221,6 +264,11 @@ const revealed = ref(false)
   transform: none;
 }
 
+.is-on .mascot__hello {
+  opacity: 1;
+  transform: rotate(5deg);
+}
+
 @media (hover: hover) {
   .mascot:hover .mascot__pets {
     opacity: 0;
@@ -231,6 +279,11 @@ const revealed = ref(false)
   .mascot:hover .mascot__burst {
     opacity: 1;
     transform: none;
+  }
+
+  .mascot:hover .mascot__hello {
+    opacity: 1;
+    transform: rotate(5deg);
   }
 }
 </style>

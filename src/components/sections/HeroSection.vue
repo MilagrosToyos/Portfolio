@@ -3,7 +3,6 @@ import { computed } from 'vue'
 import BaseIcon from '@/components/ui/BaseIcon.vue'
 import MascotReveal from '@/components/ui/MascotReveal.vue'
 import RoleSwitch from '@/components/ui/RoleSwitch.vue'
-import SparkleIcon from '@/components/ui/SparkleIcon.vue'
 import { useRole } from '@/composables/useRole'
 import { profile } from '@/data/profile'
 
@@ -14,11 +13,6 @@ const current = computed(() => profile.roles[role.value])
 <template>
   <section class="hero container" aria-labelledby="hero-title">
     <div class="hero__text">
-      <p class="hero__hello">
-        <SparkleIcon class="tw" :size="16" tone="kicker" />
-        ¡Hola! Soy {{ profile.nickname }}
-      </p>
-
       <h1 id="hero-title" class="hero__title">
         {{ profile.firstName }} <span class="hero__accent">{{ profile.lastName }}</span>
       </h1>
@@ -76,20 +70,6 @@ const current = computed(() => profile.roles[role.value])
   flex-direction: column;
   gap: 22px;
   min-width: 0;
-}
-
-.hero__hello {
-  display: inline-flex;
-  align-self: flex-start;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  background: var(--pink);
-  border: 2px solid var(--line);
-  border-radius: var(--radius-pill);
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 15px;
 }
 
 .hero__title {
