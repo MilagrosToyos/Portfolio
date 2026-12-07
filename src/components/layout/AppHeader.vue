@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import BaseIcon from '@/components/ui/BaseIcon.vue'
-import CatMascot from '@/components/ui/CatMascot.vue'
+import GuineaPigs from '@/components/ui/GuineaPigs.vue'
 import ThemeToggle from '@/components/ui/ThemeToggle.vue'
 import { profile } from '@/data/profile'
 
@@ -20,8 +20,8 @@ const closeMenu = () => (menuOpen.value = false)
 <template>
   <header id="top" class="header container" tabindex="-1" @keydown.esc="closeMenu">
     <a href="#top" class="header__logo">
-      <CatMascot class="header__cat" variant="mini" />
-      <span>{{ profile.nickname }} {{ profile.lastName }}</span>
+      <GuineaPigs class="header__pets" variant="mini" />
+      <span><span class="header__path">./</span>{{ profile.nickname }}</span>
     </a>
 
     <nav
@@ -89,13 +89,18 @@ const closeMenu = () => (menuOpen.value = false)
   color: var(--ink);
 }
 
-.header__cat {
-  width: 44px;
+.header__pets {
+  width: 62px;
   transition: transform 0.3s var(--ease-bounce);
 }
 
-.header__logo:hover .header__cat {
-  transform: rotate(-10deg) scale(1.08);
+.header__logo:hover .header__pets {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+/* el "./" de ruta de terminal, en el violeta de acento */
+.header__path {
+  color: var(--accent-text);
 }
 
 .header__nav {

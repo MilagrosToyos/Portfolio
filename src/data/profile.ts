@@ -5,7 +5,7 @@ const base = import.meta.env.BASE_URL
 export const profile: Profile = {
   firstName: 'Milagros',
   lastName: 'Toyos',
-  nickname: 'Mili',
+  nickname: 'Mimit',
   location: 'Córdoba, Argentina',
   availability: 'Full-Time / Part-Time',
   educationShort: 'Cs. de la Computación · FaMAF',
