@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import CatMascot from './CatMascot.vue'
+import GuineaPigs from './GuineaPigs.vue'
 import SparkleIcon from './SparkleIcon.vue'
 import avatarUrl from '@/assets/images/mili-avatar.jpg'
 
 /**
- * La gatita que se transforma en mi personaje.
+ * Las cobayas que se transforman en mi personaje.
  * Con mouse: al pasar el cursor. En pantallas táctiles (o con teclado): al tocar/activar.
  */
 withDefaults(defineProps<{ variant?: 'card' | 'plain' }>(), { variant: 'card' })
@@ -22,8 +22,8 @@ const revealed = ref(false)
     aria-label="Ver mi personaje"
     @click="revealed = !revealed"
   >
-    <span class="mascot__cat">
-      <CatMascot class="floaty" :variant="variant === 'card' ? 'laptop' : 'happy'" />
+    <span class="mascot__pets">
+      <GuineaPigs class="floaty" :variant="variant === 'card' ? 'laptop' : 'happy'" />
     </span>
 
     <span class="mascot__me">
@@ -34,11 +34,6 @@ const revealed = ref(false)
       <SparkleIcon class="mascot__burst mascot__burst--1" :size="34" tone="a" />
       <SparkleIcon class="mascot__burst mascot__burst--2" :size="22" tone="b" />
       <SparkleIcon class="mascot__burst mascot__burst--3" :size="18" tone="white" />
-
-      <span class="mascot__bubble">
-        <span class="say-a">¡Hola!</span>
-        <span class="say-b">¡Esa soy yo!</span>
-      </span>
 
       <span class="mascot__chip mascot__chip--1">Python</span>
       <span class="mascot__chip mascot__chip--2">Vue · React</span>
@@ -87,8 +82,8 @@ const revealed = ref(false)
   height: 220px;
 }
 
-/* --- gatita --- */
-.mascot__cat {
+/* --- cobayas --- */
+.mascot__pets {
   position: absolute;
   inset: 0;
   display: flex;
@@ -99,11 +94,11 @@ const revealed = ref(false)
     opacity 0.3s ease;
 }
 
-.mascot--card .mascot__cat svg {
-  width: 70%;
+.mascot--card .mascot__pets img {
+  width: 84%;
 }
 
-.mascot--plain .mascot__cat svg {
+.mascot--plain .mascot__pets img {
   width: 100%;
 }
 
@@ -145,8 +140,8 @@ const revealed = ref(false)
 }
 
 .mascot__burst--1 {
-  top: 9%;
-  left: 10%;
+  top: 30%;
+  right: 5%;
 }
 
 .mascot__burst--2 {
@@ -169,26 +164,7 @@ const revealed = ref(false)
   left: 0;
 }
 
-/* --- burbuja y stickers --- */
-.mascot__bubble {
-  position: absolute;
-  top: 22px;
-  left: -14px;
-  padding: 8px 16px;
-  background: var(--surface);
-  border: 2px solid var(--line);
-  border-radius: 18px;
-  box-shadow: 3px 3px 0 var(--shadow);
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 17px;
-  transform: rotate(-6deg);
-}
-
-.say-b {
-  display: none;
-}
-
+/* --- stickers --- */
 .mascot__chip {
   position: absolute;
   padding: 7px 14px;
@@ -205,11 +181,12 @@ const revealed = ref(false)
   transform: rotate(-8deg);
 }
 
+/* arriba a la izquierda, para no taparles la cara a las cobayas */
 .mascot__chip--2 {
-  top: 44%;
-  right: -24px;
+  top: 22px;
+  left: -14px;
   background: var(--surface);
-  transform: rotate(7deg);
+  transform: rotate(-6deg);
 }
 
 .mascot__chip--3 {
@@ -233,7 +210,7 @@ const revealed = ref(false)
 }
 
 /* --- estado "transformada": por clic/toque, o por hover si hay mouse --- */
-.is-on .mascot__cat {
+.is-on .mascot__pets {
   opacity: 0;
   transform: scale(0.2) rotate(40deg);
 }
@@ -244,16 +221,8 @@ const revealed = ref(false)
   transform: none;
 }
 
-.is-on .say-a {
-  display: none;
-}
-
-.is-on .say-b {
-  display: inline;
-}
-
 @media (hover: hover) {
-  .mascot:hover .mascot__cat {
+  .mascot:hover .mascot__pets {
     opacity: 0;
     transform: scale(0.2) rotate(40deg);
   }
@@ -262,14 +231,6 @@ const revealed = ref(false)
   .mascot:hover .mascot__burst {
     opacity: 1;
     transform: none;
-  }
-
-  .mascot:hover .say-a {
-    display: none;
-  }
-
-  .mascot:hover .say-b {
-    display: inline;
   }
 }
 </style>

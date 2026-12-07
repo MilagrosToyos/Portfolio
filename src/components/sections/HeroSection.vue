@@ -54,8 +54,8 @@ const current = computed(() => profile.roles[role.value])
     <div class="hero__visual">
       <MascotReveal variant="card" />
       <p class="hero__hint">
-        <span class="hint-hover">✦ Pasa el cursor sobre la gatita ✦</span>
-        <span class="hint-touch">✦ Toca la gatita ✦</span>
+        <span class="hint-hover">✦ Pasa el cursor sobre las cobayas ✦</span>
+        <span class="hint-touch">✦ Toca las cobayas ✦</span>
       </p>
     </div>
   </section>
