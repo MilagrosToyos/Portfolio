@@ -6,8 +6,9 @@ import vueDevTools from 'vite-plugin-vue-devtools'
 
 // https://vite.dev/config/
 export default defineConfig({
-  // GitHub Pages sirve el sitio en milagrostoyos.github.io/Portfolio/
-  base: '/Portfolio/',
+  // Cloudflare Pages sirve el sitio en la raíz (milagrostoyos.pages.dev/).
+  // Para GitHub Pages (milagrostoyos.github.io/Portfolio/) el workflow pasa BASE_PATH=/Portfolio/.
+  base: process.env.BASE_PATH ?? '/',
   plugins: [vue(), vueDevTools()],
   resolve: {
     alias: {
